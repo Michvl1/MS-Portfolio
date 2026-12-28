@@ -2,897 +2,358 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MS.Dev</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS.DevSolutions | Web developer for small businesses</title>
+<meta name="description" content="Michael Shobande designs and builds wedding websites, business websites, admin portals and booking systems.">
+<meta name="theme-color" content="#2329DB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='js';</script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
+/* ---------- Tokens ---------- */
 :root{
-  --bg: #FAFAF8;
-  --bg-alt: #F1F1EC;
-  --panel: #FFFFFF;
-  --ink: #14171C;
-  --ink-soft: #5B6169;
-  --ink-faint: #9498A0;
-  --line: #E1E1DB;
-  --accent: #2F6FED;
-  --accent-ink: #1449B8;
-  --good: #1F9D6C;
-  --radius: 10px;
-  --maxw: 1120px;
-  --display: 'Space Grotesk', sans-serif;
-  --body: 'Inter', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
+  --blue:#2329DB;      /* the big colour fields */
+  --ink:#0C0E3B;       /* text */
+  --ink-soft:#4B4E78;  /* secondary text */
+  --lilac:#DEDDF1;     /* quiet panel */
+  --line:#C5C5DF;      /* hairlines */
+  --orange:#FF7A45;    /* typing cursor and focus only */
+  --pad:clamp(20px,4vw,64px);
+  --gap:clamp(72px,10vw,136px);
 }
 
-*{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior: auto; }
-  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-}
-
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 body{
-  margin:0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
+  margin:0;background:#fff;color:var(--ink);
+  font-family:'Archivo',Arial,sans-serif;font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
 }
+h1,h2,h3,p,ul,dl,dd{margin:0;}
+ul{padding:0;list-style:none;}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;}
+a:hover{text-decoration-thickness:2px;}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 
-a{ color: inherit; }
-img{ max-width:100%; display:block; }
+h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;}
+h2{font-size:clamp(32px,4.6vw,64px);}
+h3{font-size:clamp(23px,2.2vw,32px);}
 
-.wrap{
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 32px;
-}
+.section{padding:var(--gap) var(--pad);}
+.section-head{display:grid;gap:16px;margin-bottom:clamp(32px,4.5vw,64px);}
+.section-head p{max-width:52ch;color:var(--ink-soft);}
+.blue{background:var(--blue);color:#fff;}
 
-/* ============ NAV — editor tab bar ============ */
-.nav{
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(250,250,248,0.88);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-.nav-inner{
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 32px;
-  height: 56px;
-  display:flex;
-  align-items:center;
-  gap: 28px;
-}
-.nav-brand{
-  display:flex;
-  align-items:center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration:none;
-  margin-right: auto;
-}
-.dot-row{ display:flex; gap:5px; }
-.dot-row span{ width:8px; height:8px; border-radius:50%; display:inline-block; }
-.dot-row span:nth-child(1){ background:#E4574B; }
-.dot-row span:nth-child(2){ background:#E8B830; }
-.dot-row span:nth-child(3){ background:var(--good); }
+/* ---------- Nav ---------- */
+.nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,36px);padding:20px var(--pad);font-size:16px;font-weight:500;}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;}
+.nav a:hover,.nav a[aria-current]{border-color:currentColor;}
+.nav .brand{margin-right:auto;font-stretch:125%;font-weight:800;letter-spacing:-.02em;border:0;}
+@media (max-width:480px){.nav{font-size:14px;}}
 
-.nav-tabs{ display:flex; gap: 2px; }
-.nav-tabs a{
-  font-family: var(--mono);
-  font-size: 13px;
-  text-decoration:none;
-  color: var(--ink-soft);
-  padding: 8px 12px;
-  border-bottom: 2px solid transparent;
-  transition: color .15s ease, border-color .15s ease;
-}
-.nav-tabs a:hover, .nav-tabs a:focus-visible{ color: var(--ink); }
-.nav-tabs a.active{ color: var(--ink); border-bottom-color: var(--accent); }
-
-.nav-cta{
-  font-family: var(--mono);
-  font-size: 13px;
-  text-decoration:none;
-  padding: 7px 14px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--bg);
-  transition: background .15s ease;
-}
-.nav-cta:hover, .nav-cta:focus-visible{ background: var(--accent-ink); }
-
-@media (max-width: 720px){
-  .nav-tabs{ display:none; }
-}
-
-/* ============ Focus states ============ */
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* ============ Section scaffolding w/ gutter ============ */
-section{
-  position: relative;
-  padding: 96px 0;
-  border-bottom: 1px solid var(--line);
-}
-.section-path{
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--ink-faint);
-  letter-spacing: 0.02em;
-  margin-bottom: 18px;
-  display:flex;
-  align-items:center;
-  gap: 8px;
-}
-.section-path::before{
-  content: "";
-  width: 14px; height: 1px;
-  background: var(--line);
-}
-
-/* ============ HERO ============ */
-.hero{
-  padding: 84px 0 96px;
-}
-.hero-grid{
-  display:grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 56px;
-  align-items:start;
-}
-.hero-eyebrow{
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--accent-ink);
-  margin: 0 0 18px;
-}
-h1.hero-name{
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(36px, 5.4vw, 60px);
-  line-height: 1.04;
-  letter-spacing: -0.01em;
-  margin: 0 0 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  border-right: 3px solid var(--accent);
-  width: 16ch;
-  animation: typing 1.6s steps(16, end) 0.2s both, blink 0.85s step-end infinite;
-}
-@media (prefers-reduced-motion: reduce){
-  h1.hero-name{ width: auto; border-right: none; animation: none; }
-}
-@keyframes typing{ from{ width:0; } to{ width: 16ch; } }
-@keyframes blink{ 50%{ border-color: transparent; } }
-
-.hero-role{
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(19px, 2.4vw, 24px);
-  color: var(--ink-soft);
-  margin: 0 0 22px;
-}
-.hero-desc{
-  font-size: 17px;
-  color: var(--ink-soft);
-  max-width: 46ch;
-  margin: 0 0 32px;
-}
-.hero-actions{
-  display:flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
+/* ---------- Buttons ---------- */
 .btn{
-  font-family: var(--body);
-  font-weight: 600;
-  font-size: 15px;
-  padding: 13px 24px;
-  border-radius: 8px;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  gap: 8px;
-  transition: transform .15s ease, background .15s ease, border-color .15s ease;
-  border: 1px solid transparent;
-  cursor:pointer;
+  display:inline-block;padding:14px 22px;font:inherit;font-weight:600;line-height:1.2;
+  text-decoration:none;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:#fff;
 }
-.btn-primary{ background: var(--ink); color: var(--bg); }
-.btn-primary:hover, .btn-primary:focus-visible{ background: var(--accent-ink); transform: translateY(-1px); }
-.btn-secondary{ background: transparent; color: var(--ink); border-color: var(--line); }
-.btn-secondary:hover, .btn-secondary:focus-visible{ border-color: var(--ink); transform: translateY(-1px); }
+.btn:hover{background:var(--ink);border-color:var(--ink);}
+.blue .btn{background:#fff;border-color:#fff;color:var(--blue);}
+.blue .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff;}
+.blue .btn-line{background:transparent;color:#fff;}
+.actions{display:flex;flex-wrap:wrap;gap:12px;}
 
-/* terminal card */
-.term-card{
-  background: #14171C;
-  border-radius: 12px;
-  overflow:hidden;
-  box-shadow: 0 20px 50px -20px rgba(20,23,28,0.35);
-}
-.term-head{
-  display:flex; gap:6px;
-  padding: 12px 14px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.term-head span{ width:10px; height:10px; border-radius:50%; }
-.term-head span:nth-child(1){ background:#E4574B; }
-.term-head span:nth-child(2){ background:#E8B830; }
-.term-head span:nth-child(3){ background:var(--good); }
-.term-body{
-  font-family: var(--mono);
-  font-size: 13.5px;
-  color: #C9D1D9;
-  padding: 20px 18px 24px;
-  line-height: 1.9;
-}
-.term-body .muted{ color: #6E7681; }
-.term-body .ok{ color: var(--good); }
-.term-body .accent{ color: #7AA2FF; }
+/* ---------- Typing effect ---------- */
+.js .type{visibility:hidden;}
+.type .ch{position:relative;}
+.type .ch.on{visibility:visible;}
+.type .ch.cur::after,.caret{background:var(--orange);animation:blink 1s steps(1) infinite;}
+.type .ch.cur::after{content:"";position:absolute;left:calc(100% + .06em);top:.16em;width:.09em;height:.86em;}
+.caret{display:none;width:.12em;height:1em;margin-left:.08em;vertical-align:-.14em;}
+.caret.show{display:inline-block;}
+@keyframes blink{50%{opacity:0;}}
 
-@media (max-width: 860px){
-  .hero-grid{ grid-template-columns: 1fr; }
+/* ---------- "Not on the list" / contact ---------- */
+.email-big{
+  display:inline-block;font-stretch:112%;font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  font-size:clamp(17px,3.3vw,46px);overflow-wrap:anywhere;
 }
 
-/* ============ ABOUT ============ */
-.about-grid{
-  display:grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 64px;
-}
-.about-text p{
-  font-size: 17px;
-  color: var(--ink-soft);
-  max-width: 58ch;
-}
-.about-text h2{
-  font-family: var(--display);
-  font-size: clamp(26px,3vw,34px);
-  margin: 0 0 20px;
-  letter-spacing: -0.01em;
-}
-.stats{
-  display:grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow:hidden;
-  margin-top: 32px;
-}
-.stat{
-  background: var(--panel);
-  padding: 20px 18px;
-}
-.stat-num{
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 26px;
-  color: var(--ink);
-}
-.stat-label{
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--ink-faint);
-  margin-top: 4px;
+footer{display:flex;flex-wrap:wrap;gap:12px 28px;padding:28px var(--pad);font-size:15px;}
+footer p{margin-right:auto;}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
 }
 
-/* right-hand column: photo + skills stacked */
-.about-side{
-  display:flex;
-  flex-direction: column;
-  gap: 22px;
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;}
+.hero h1{margin:auto 0;padding:28px var(--pad);font-size:min(16.4vw,33svh);line-height:.92;letter-spacing:-.045em;}
+.hero h1 .row{display:block;margin-left:-.065em;}
+.hero-foot{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;padding:0 var(--pad) clamp(28px,4vw,56px);}
+.hero-line{font-size:clamp(23px,2.7vw,40px);font-weight:600;line-height:1.2;letter-spacing:-.015em;min-height:1.2em;}
+.hero-foot p + p{margin-top:12px;max-width:50ch;}
+@media (max-width:860px){
+  .hero h1{font-size:16.2vw;}
+  .hero-foot{grid-template-columns:1fr;}
+  .hero-line{min-height:2.4em;}
 }
 
-/* profile photo card — styled like the site's terminal windows */
-.profile-card{
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 20px 44px -22px rgba(20,23,28,0.3);
+/* ---------- Projects ---------- */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(24px,3.5vw,56px);}
+.project{display:grid;grid-row:span 5;grid-template-rows:subgrid;gap:0;align-content:start;}
+.project .shot{display:block;border:1px solid var(--line);overflow:hidden;aspect-ratio:1.85;background:var(--lilac);}
+.project .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease;}
+.project .shot:hover img{transform:scale(1.025);}
+.project h3{margin-top:26px;}
+.project > p{margin-top:10px;color:var(--ink-soft);max-width:52ch;}
+.facts{margin-top:22px;border-top:1px solid var(--line);}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);}
+.facts dt{color:var(--ink-soft);}
+.facts dd{font-weight:500;}
+.project .visit{justify-self:start;margin-top:20px;font-weight:600;}
+@media (max-width:860px){.projects{grid-template-columns:1fr;}}
+
+/* ---------- Services list ---------- */
+.services{padding-top:0;}
+.service-list{border-top:2px solid var(--ink);}
+.service-list a{
+  display:grid;grid-template-columns:1.25fr 1fr;align-items:baseline;gap:6px 32px;
+  padding:clamp(18px,2vw,28px) 0;border-bottom:1px solid var(--line);text-decoration:none;
 }
-.profile-head{
-  display:flex;
-  align-items:center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-alt);
-}
-.profile-file{
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--ink-faint);
-  margin-left: 4px;
-}
-.profile-frame{
-  position: relative;
-  aspect-ratio: 1 / 1;  /* Change to 1:1 aspect ratio for a circle */
-  max-width: 200px;  /* Adjust size as needed */
-  border-radius: 50%;  /* Make it circular */
-  background: var(--bg-alt);
-  overflow: hidden;  /* Crop photo to circle */
-}
-.profile-photo{
-  position: absolute;
-  inset: 0;
-  width: 100%; 
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;  /* Center the image */
-}
-/* fallback shown only if the image file is missing */
-.profile-fallback{
-  position: absolute;
-  inset: 0;
-  display: none; 
-  align-items: center;
-  justify-content: center;
-  flex-direction: column; 
-  gap: 10px;
-  border-radius: 50%;  /* Match circular shape */
-  background: 
-    radial-gradient(120% 120% at 50% 0%, #EAF0FE 0%, #DCE7FB 55%, #B7CDF7 100%);
-}
-.profile-frame.no-photo .profile-fallback{ display:flex; }
-.profile-frame.no-photo .profile-photo{ display:none; }
-.profile-initials{
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 64px;
-  letter-spacing: 0.02em;
-  color: var(--accent-ink);
-}
-.profile-hint{
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-soft);
-}
-.profile-caption{
-  display:flex;
-  align-items:center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 13px 16px;
-}
-.profile-name{
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 15px;
-}
-.profile-name small{
-  display:block;
-  font-family: var(--mono);
-  font-weight: 400;
-  font-size: 11px;
-  color: var(--ink-faint);
-  margin-top: 2px;
-}
-.profile-status{
-  display:flex;
-  align-items:center;
-  gap: 7px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--good);
-  white-space: nowrap;
-}
-.profile-status::before{
-  content:"";
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--good);
+.service-list strong{font-stretch:125%;font-weight:800;letter-spacing:-.025em;line-height:1.1;font-size:clamp(23px,2.9vw,42px);}
+.service-list span{color:var(--ink-soft);}
+.service-list a:hover{background:var(--blue);color:#fff;box-shadow:calc(var(--pad) * -1) 0 var(--blue),var(--pad) 0 var(--blue);}
+.service-list a:hover span{color:#fff;}
+.service-list .other{border-bottom:2px solid var(--ink);}
+.service-list .other strong{color:var(--blue);}
+.service-list .other:hover strong{color:#fff;}
+@media (max-width:860px){.service-list a{grid-template-columns:1fr;}}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:5fr 7fr;background:var(--lilac);}
+.about .photo{min-height:100%;position:relative;overflow:hidden;background:var(--blue);}
+.about .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;}
+.about .copy{padding:var(--gap) var(--pad);display:grid;gap:18px;align-content:center;}
+.about .copy h2{margin-bottom:10px;}
+.about .copy p{max-width:56ch;}
+.about .stack{color:var(--ink-soft);border-top:1px solid #B3B2D6;padding-top:18px;margin-top:8px;}
+@media (max-width:860px){
+  .about{grid-template-columns:1fr;}
+  .about .photo{aspect-ratio:1;min-height:0;}
 }
 
-.skill-panel{
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 24px;
+/* ---------- Contact ---------- */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,6vw,104px);}
+.contact .intro{display:grid;gap:20px;align-content:start;}
+.contact .intro p{max-width:44ch;}
+.contact .email-big{font-size:clamp(17px,2.1vw,32px);}
+.contact form{display:grid;gap:22px;align-content:start;}
+.field label{display:block;font-weight:600;margin-bottom:6px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;border:0;border-radius:0;
 }
-.skill-panel-title{
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--ink-faint);
-  margin-bottom: 14px;
-}
-.pills{ display:flex; flex-wrap:wrap; gap: 8px; }
-.pill{
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--ink);
-  background: var(--bg-alt);
-  border: 1px solid var(--line);
-  padding: 6px 11px;
-  border-radius: 6px;
-}
-
-@media (max-width: 860px){
-  .about-grid{ grid-template-columns: 1fr; }
-  /* on mobile, show the face first — trust before the pitch */
-  .about-side{ order: -1; }
-  .profile-card{ max-width: 380px; }
-  .stats{ grid-template-columns: 1fr 1fr 1fr; }
-}
-@media (max-width: 520px){
-  .stats{ grid-template-columns: 1fr; }
-}
-
-/* ============ WORK ============ */
-.work-head{
-  display:flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 44px;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.work-head h2{
-  font-family: var(--display);
-  font-size: clamp(26px,3vw,34px);
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-.work-head p{
-  color: var(--ink-soft);
-  margin: 8px 0 0;
-  max-width: 42ch;
-}
-
-.projects{
-  display:flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.project-card{
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow:hidden;
-  background: var(--panel);
-}
-.project-card:nth-child(even){ direction: rtl; }
-.project-card:nth-child(even) > *{ direction: ltr; }
-
-.project-visual{
-  position: relative; 
-  /* min-height: 280px; */
-  padding: 28px;
-  display:flex; 
-  align-items:center;
-  justify-content:center;
-}
-.mock-browser{
-  width:100%;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow:hidden;
-  box-shadow: 0 16px 36px -18px rgba(20,23,28,0.28);
-}
-.mock-bar{
-  display:flex; align-items:center; gap:6px;
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-alt);
-}
-.mock-bar span{ width:8px; height:8px; border-radius:50%; background: var(--line); }
-.mock-url{
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-faint);
-  margin-left: 8px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 2px 8px;
-}
-.mock-content{ padding: 22px; }
-.mock-line{ height: 10px; border-radius: 4px; background: var(--bg-alt); margin-bottom: 10px; }
-.mock-block{ height: 64px; border-radius: 8px; margin-top: 14px; }
-
-.kshor-visual .mock-content .mock-line:nth-child(1){ width: 55%; height: 16px; background: #FBE4D8; }
-.kshor-visual .mock-block{ background: linear-gradient(135deg,#FBE4D8,#F3C6B4); }
-.invicta-visual .mock-content .mock-line:nth-child(1){ width: 60%; height: 16px; background: #DCE7FB; }
-.invicta-visual .mock-block{ background: linear-gradient(135deg,#DCE7FB,#B7CDF7); }
-
-.project-info{
-  padding: 40px;
-  display:flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.project-path{
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--ink-faint);
-  margin-bottom: 10px;
-}
-.status-line{
-  display:flex; align-items:center; gap:7px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--good);
-  margin-bottom: 14px;
-}
-.status-line::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--good); }
-
-.project-info h3{
-  font-family: var(--display);
-  font-size: 24px;
-  margin: 0 0 10px;
-}
-.project-info p{
-  color: var(--ink-soft);
-  font-size: 15.5px;
-  margin: 0 0 20px;
-}
-.project-tags{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom: 24px; }
-.project-tags .pill{ font-size: 11.5px; padding: 5px 9px; }
-.project-links{ display:flex; gap: 18px; }
-.project-links a{
-  font-family: var(--mono);
-  font-size: 13px;
-  text-decoration:none;
-  color: var(--ink);
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 1px;
-  transition: color .15s ease, border-color .15s ease;
-}
-.project-links a:hover, .project-links a:focus-visible{ color: var(--accent-ink); border-color: var(--accent-ink); }
-
-@media (max-width: 860px){
-  .project-card, .project-card:nth-child(even){ direction: ltr; grid-template-columns: 1fr; }
-  .project-info{ padding: 28px; }
-}
-
-/* ============ CONTACT ============ */
-.contact-grid{
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-}
-.contact-text h2{
-  font-family: var(--display);
-  font-size: clamp(28px,3.4vw,38px);
-  margin: 0 0 16px;
-  letter-spacing: -0.01em;
-}
-.contact-text p{
-  color: var(--ink-soft);
-  font-size: 16.5px;
-  max-width: 40ch;
-  margin: 0 0 24px;
-}
-.contact-direct{
-  font-family: var(--mono);
-  font-size: 14.5px;
-}
-.contact-direct a{
-  color: var(--accent-ink);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
-}
-.contact-direct a:hover, .contact-direct a:focus-visible{ color: var(--ink); }
-
-form{
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 28px;
-  display:flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.field label{
-  display:block;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--ink-faint);
-  margin-bottom: 6px;
-}
-.field input, .field textarea{
-  width:100%;
-  font-family: var(--body);
-  font-size: 14.5px;
-  padding: 11px 13px;
-  border-radius: 7px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-}
-.field textarea{ resize: vertical; min-height: 96px; }
-.field input::placeholder, .field textarea::placeholder{ color: var(--ink-faint); }
-.form-note{
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--ink-faint);
-  margin-top: 2px;
-}
-
-@media (max-width: 860px){
-  .contact-grid{ grid-template-columns: 1fr; }
-}
-
-/* ============ FOOTER ============ */
-footer{ padding: 40px 0 60px; }
-.footer-inner{
-  display:flex;
-  align-items:center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.footer-brand{
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--ink-faint);
-}
-.footer-links{ display:flex; gap: 20px; }
-.footer-links a{
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--ink-soft);
-  text-decoration:none;
-}
-.footer-links a:hover, .footer-links a:focus-visible{ color: var(--ink); }
-
-/* reveal on scroll */
-.reveal{ opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.reveal.in{ opacity: 1; transform: translateY(0); }
-@media (prefers-reduced-motion: reduce){
-  .reveal{ opacity:1; transform:none; }
-}
+.field textarea{min-height:128px;resize:vertical;}
+.form-note{font-size:15px;}
+.contact form .btn{justify-self:start;}
+@media (max-width:860px){.contact{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#" class="nav-brand"><span class="dot-row"><span></span><span></span><span></span></span>MS.dev</a>
-    <div class="nav-tabs">
-      <a href="#about" class="tab-link">About</a>
-      <a href="#work" class="tab-link">Work</a>
-      <a href="Pricing.html" class="tab-link">Pricing</a>
-      <a href="#contact" class="tab-link">Contact</a>
-      <a href="https://michvl1.github.io/AA-CRP/" class="tab-link">Update Your Site</a>
-    </div>
-    <a href="Pricing.html#quote-builder" class="nav-cta">Get a quote →</a>
-  </div>
-</nav>
+<header class="hero blue">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#">MS.Dev</a>
+    <a href="#work">Work</a>
+    <a href="Services.html">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-<header class="hero">
-  <div class="wrap hero-grid">
+  <h1><span class="sr-only">MS.DevSolutions</span><span class="type" id="name" aria-hidden="true"><span class="row">MS.Dev</span><span class="row">Solutions</span></span></h1>
+
+  <div class="hero-foot">
     <div>
-      <p class="hero-eyebrow">~ % whoami</p>
-      <h1 class="hero-name">MS.DevSolutions</h1>
-      <p class="hero-role">Full-stack web developer</p>
-      <p class="hero-desc">I design and build complete web apps — booking flows, club sites, dashboards — for small businesses that need something fast, reliable, and easy to run.</p>
-      <div class="hero-actions">
-        <a href="#work" class="btn btn-primary">View my work</a>
-        <a href="Pricing.html#quote-builder" class="btn btn-secondary">Get a quote</a>
-      </div>
+      <p class="hero-line"><span class="sr-only">I build websites that work for you.</span><span aria-hidden="true"><span class="type" id="line">I build <span id="phrase">websites that work for you.</span></span><span class="caret" id="caret"></span></span></p>
+      <p>I’m Michael, a full-stack web developer for small businesses, clubs and couples.</p>
     </div>
-    <div class="term-card">
-      <div class="term-head"><span></span><span></span><span></span></div>
-      <div class="term-body">
-        <div><span class="ok">✓ Custom Business Websites</span></div>
-        <div><span class="ok">✓ Client Admin Portals</span></div>
-        <div><span class="ok">✓ SEO & Performance</span></div>
-        <div><span class="ok">✓ Booking & Payment Systems</span></div>
-        <div><span class="ok">✓ Backend connected</span></div>
-        <div><span class="ok">✓ Booking flow tested</span></div>
-        <div><span class="muted">🟢</span> status: <span class="ok">Available For New projects</span></div>
-      </div>
+    <div class="actions">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn btn-line" href="#contact">Email me</a>
     </div>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap">
-    <p class="section-path">~/about</p>
-    <div class="about-grid reveal">
-      <div class="about-text">
-        <h2>Full-stack, end to end.</h2>
-
-<p>Hey, I'm Michael.</p>
-
-<p>I'm a web developer who helps businesses build websites that look great, build trust, and bring in more customers. Whether you're a <strong>Barber</strong>, <strong>Hairstylist</strong>, <strong>Football Club Owner</strong>, <strong>Local Business</strong> or a <strong>Startup</strong>, I'll create a website that's built around your goals.</p>
-<p>I've been building websites for over five years, alongside working in tech at <strong>Adobe</strong> and <strong>Samsung</strong>. That experience has taught me how to create websites that are easy to use, <strong>reliable</strong>, and designed with real business needs in mind.</p>
-<p>I know websites can feel overwhelming, so I keep things simple. I'll guide you through the whole process, from the first idea to launch, and be there if you need support afterwards.</p>
-<p>My aim is simple:<strong>build a website that helps your business grow</strong> . If that sounds like what you're looking for, I'd love to work with you.</p>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-num">5+</div>
-            <div class="stat-label">YEARS BUILDING</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">Full</div>
-            <div class="stat-label">STACK, START TO FINISH</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">1:1</div>
-            <div class="stat-label">DIRECT WITH CLIENTS</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-side">
-        <!-- ===== PROFILE PHOTO ===== -->
-        <!-- Drop your photo at Img/profile.jpg (a square-ish portrait works best).
-             Until then, the card shows your initials instead of a broken image. -->
-
-        <div class="profile-frame" id="profileFrame">
-            <img class="profile-photo" src="Img/2021-11-18 10:25:29.997.jpeg"
-                 alt="Michael Shobande, full-stack web developer"
-                 onerror="document.getElementById('profileFrame').classList.add('no-photo')">
-            <div class="profile-fallback" aria-hidden="true">
-              <span class="profile-initials">MS</span>
-              <span class="profile-hint">// add Img/profile.jpg</span>
-            </div>
-          </div>
-          <div class="profile-caption">
-            <p class="profile-name">Michael Shobande<small>Full-stack web developer</small></p>
-            
-          </div>
-        </div>
-          </div>
-          <div class="profile-caption">
-            <p class="profile-name">Michael Shobande<small>Full-stack web developer</small></p>
-            <span class="profile-status">available</span>
-          </div>
-        </div>
-
-        <div class="skill-panel">
-          <p class="skill-panel-title">// tech I build with</p>
-          <div class="pills">
-            <span class="pill">HTML/CSS/JS</span>
-            <span class="pill">React</span>
-            <span class="pill">Node.js</span>
-            <span class="pill">Express</span>
-            <span class="pill">SQL/Postgres</span>
-            <span class="pill">REST APIs</span>
-            <span class="pill">Git</span>
-            <span class="pill">Responsive Design</span>
-          </div>
-        </div>
-      </div>
-    </div>
+<main>
+<section class="section" id="work">
+  <div class="section-head">
+    <h2>Work</h2>
+    <p>Real sites, in use by real clients.</p>
+  </div>
+  <div class="projects">
+    <!-- To add a project, copy one <article> block and change the details. -->
+    <article class="project">
+      <a class="shot" href="https://kshohair.co.uk/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="Img/ksh%20Site%20SS%201.png" width="2000" height="1045" loading="lazy" alt="K.SHO Hair homepage"></a>
+      <h3>K.SHO Hair</h3>
+      <p>A booking-first site for a stylist whose clients book on the go.</p>
+      <dl class="facts">
+        <div><dt>Client</dt><dd>Independent hair stylist</dd></div>
+        <div><dt>Built</dt><dd>Service menu, online booking, client reviews</dd></div>
+        <div><dt>Scope</dt><dd>Frontend build, mobile-first</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+      </dl>
+      <a class="visit" href="https://kshohair.co.uk/" target="_blank" rel="noopener">Visit K.SHO Hair</a>
+    </article>
+    <article class="project">
+      <a class="shot" href="https://michvl1.github.io/Medway-InvictaFC/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="Img/MI%20Site%20SS1.png" width="2000" height="1081" loading="lazy" alt="Medway Invicta FC assist tracker"></a>
+      <h3>Medway Invicta FC</h3>
+      <p>A proper home online for a grassroots team, with no CMS to look after.</p>
+      <dl class="facts">
+        <div><dt>Client</dt><dd>Grassroots football club</dd></div>
+        <div><dt>Built</dt><dd>Fixtures, results, squad info, news</dd></div>
+        <div><dt>Scope</dt><dd>Full build</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+      </dl>
+      <a class="visit" href="https://michvl1.github.io/Medway-InvictaFC/" target="_blank" rel="noopener">Visit Medway Invicta FC</a>
+    </article>
   </div>
 </section>
 
-<section id="work">
-  <div class="wrap">
-    <p class="section-path">~/work</p>
-    <div class="work-head reveal">
-      <h2>Selected projects</h2>
-      <p>Real sites, built end to end for real businesses.</p>
-    </div>
-
-    <div class="projects">
-      <div class="project-card reveal">
-        <div class="project-visual kshor-visual">
-          <div class="mock-browser">
-            <img src="Img/ksh Site SS 1.png" alt="KSHO.Hair">
-          </div>
-        </div>
-        <div class="project-info">
-          <p class="project-path">/work/kshohair.co.uk</p>
-          <div class="status-line">LIVE IN PRODUCTION</div>
-          <h3>K.SHO Hair</h3>
-          <p>A booking-first website for an independent hair stylist — service menu, online booking flow, and client reviews, built mobile-first for clients booking on the go.</p>
-          <div class="project-tags">
-            <span class="pill">Frontend build</span>
-            <span class="pill">Online booking</span>
-            <span class="pill">Mobile-first</span>
-          </div>
-          <div class="project-links">
-            <a href="https://kshohair.co.uk/" target="_blank" rel="noopener">Visit site ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-visual invicta-visual">
-          <div class="mock-browser">
-            <img src="Img/MI Site SS1.png" alt="Medway Invicta FC">
-          </div>
-        </div>
-        <div class="project-info">
-          <p class="project-path">/work/medway-invicta-fc</p>
-          <div class="status-line">LIVE IN PRODUCTION</div>
-          <h3>Medway Invicta FC</h3>
-          <p>A club website for a grassroots football team — fixtures, results, squad info, and news, giving the club a proper home online without needing anyone to manage a CMS.</p>
-          <div class="project-tags">
-            <span class="pill">Full build</span>
-            <span class="pill">Fixtures &amp; results</span>
-            <span class="pill">Static + JS</span>
-          </div>
-          <div class="project-links">
-            <a href="https://michvl1.github.io/Medway-InvictaFC/" target="_blank" rel="noopener">Visit site ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
+<section class="section services" id="services">
+  <div class="section-head">
+    <h2>Services</h2>
+  </div>
+  <div class="service-list">
+    <a href="Services.html#weddings"><strong>Wedding Websites</strong><span>One link with everything your guests need.</span></a>
+    <a href="Services.html#business"><strong>Custom Business Websites</strong><span>Designed around your business and built from scratch.</span></a>
+    <a href="Services.html#portals"><strong>Client Admin Portals</strong><span>Update your own site without calling a developer.</span></a>
+    <a href="Services.html#seo"><strong>SEO &amp; Performance</strong><span>Get found on Google and load quickly.</span></a>
+    <a href="Services.html#booking"><strong>Booking &amp; Payment Systems</strong><span>Take appointments and payments online.</span></a>
+    <a class="other" href="mailto:msdevsolutions.hi@gmail.com?subject=I%20need%20something%20else"><strong>Something else?</strong><span>If it’s not on this list, email me. I’d still like to hear about it.</span></a>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <p class="section-path">~/contact</p>
-    <div class="contact-grid reveal">
-      <div class="contact-text">
-        <h2>Let's build something.</h2>
-        <p>Tell me a bit about your project or paste your quote summary here, so we can get to work! I aim reply to every enquiry within 24h.</p>
-        <p class="contact-direct">Or email directly: <a href="mailto:msdevsolutions.gi@gmail.com">msdevsolutions.hi@gmail.com</a></p>
-      </div>
-      <form onsubmit="event.preventDefault(); this.querySelector('.form-note').textContent='Thanks — hook this form up to an email service (e.g. Formspree) to receive messages.';">
-        <div class="field">
-          <label for="name">Name</label>
-          <input id="name" type="text" placeholder="Your name" required>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" type="email" placeholder="you@example.com" required>
-        </div>
-        <div class="field">
-          <label for="details">Project details</label>
-          <textarea id="details" placeholder="What are you looking to build?" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send message</button>
-        <p class="form-note">This form needs a backend or a service like Formspree to actually send email.</p>
-      </form>
-    </div>
+<section class="about" id="about">
+  <div class="photo"><img src="Img/2021-11-18%2010:25:29.997.jpeg" width="2316" height="3088" loading="lazy" alt="Michael Shobande"></div>
+  <div class="copy">
+    <h2>Hey, I’m Michael.</h2>
+    <p>I’ve been building websites for over five years, alongside working in tech at Adobe and Samsung. That taught me to make sites that are easy to use, reliable and built around what a business needs.</p>
+    <p>Websites can feel overwhelming, so I keep things simple. You deal with me directly from first idea to launch, and I’m still there if you need support afterwards.</p>
+    <p class="stack">I work with HTML, CSS, JavaScript, React, Node.js, Express, Postgres, REST APIs and Git.</p>
   </div>
 </section>
+
+<section class="section contact blue" id="contact">
+  <div class="intro">
+    <h2>Let’s build something.</h2>
+    <p>Tell me what you have in mind, even if it’s rough. I aim to reply within 24 hours.</p>
+    <a class="email-big" href="mailto:msdevsolutions.hi@gmail.com">msdevsolutions.hi@gmail.com</a>
+  </div>
+  <form id="contactForm">
+    <div class="field">
+      <label for="name-field">Name</label>
+      <input id="name-field" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="service">What do you need?</label>
+      <select id="service">
+            <option>Wedding Websites</option>
+            <option>Custom Business Websites</option>
+            <option>Client Admin Portals</option>
+            <option>SEO &amp; Performance</option>
+            <option>Booking &amp; Payment Systems</option>
+            <option>Something else</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="details">Tell me about it</label>
+      <textarea id="details" required></textarea>
+    </div>
+    <button class="btn" type="submit">Open in my email app</button>
+    <p class="form-note" id="formNote" role="status">This starts an email to me with your details filled in. You press send.</p>
+  </form>
+</section>
+</main>
 
 <footer>
-  <div class="wrap footer-inner">
-    <p class="footer-brand">© 2026 Michael Shobande — built from scratch, end to end.</p>
-    <div class="footer-links">
-      <a href="mailto:msdevsolutions.hi@gmail.com">Email</a>
-      <a href="https://github.com/michvl1" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
+  <p>© 2026 Michael Shobande</p>
+  <a href="mailto:msdevsolutions.hi@gmail.com">Email</a>
 </footer>
 
 <script>
-// active tab highlighting
-const tabs = document.querySelectorAll('.tab-link');
-const sections = ['about','work','contact'].map(id => document.getElementById(id));
-function setActive(){
-  let current = '';
-  sections.forEach(sec => {
-    const rect = sec.getBoundingClientRect();
-    if(rect.top <= 120 && rect.bottom > 120){ current = sec.id; }
-  });
-  tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + current));
-}
-document.addEventListener('scroll', setActive, { passive:true });
-setActive();
+// ---------- Typing effect ----------
+// Letters are laid out up front and revealed one by one, so nothing jumps around.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
-// reveal on scroll
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-revealEls.forEach(el => io.observe(el));
+async function typeHeading(el, speed){
+  const chars = [];
+  el.querySelectorAll('.row').forEach(row => {
+    const text = row.textContent;
+    row.textContent = '';
+    for (const c of text){
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = c;
+      row.append(s);
+      chars.push(s);
+    }
+  });
+  if (calm) return;
+  await document.fonts.ready;
+  await wait(250);
+  let last;
+  for (const s of chars){
+    if (last) last.classList.remove('cur');
+    s.classList.add('on', 'cur');
+    last = s;
+    await wait(speed);
+  }
+  return last;
+}
+
+// What the second line types. It runs through the list once, then stops on the last one.
+const PHRASES = [
+  'wedding websites.',
+  'custom business websites.',
+  'client admin portals.',
+  'booking & payment systems.',
+  'websites that work for you.'
+];
+
+(async () => {
+  const line = document.getElementById('line');
+  const phrase = document.getElementById('phrase');
+  const caret = document.getElementById('caret');
+  const last = await typeHeading(document.getElementById('name'), 75);
+  if (calm) return;
+  await wait(350);
+  last.classList.remove('cur');
+  phrase.textContent = '';
+  line.style.visibility = 'visible';
+  caret.classList.add('show');
+  for (const [i, text] of PHRASES.entries()){
+    for (let n = 1; n <= text.length; n++){ phrase.textContent = text.slice(0, n); await wait(38); }
+    if (i === PHRASES.length - 1) break;
+    await wait(900);
+    for (let n = text.length; n >= 0; n--){ phrase.textContent = text.slice(0, n); await wait(14); }
+  }
+})();
+
+// ---------- Contact form ----------
+// Opens a pre-filled email, so it works without a backend.
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name-field').value.trim();
+  const service = document.getElementById('service').value;
+  const details = document.getElementById('details').value.trim();
+  location.href = 'mailto:msdevsolutions.hi@gmail.com?subject=' + encodeURIComponent(service + ' enquiry from ' + name) +
+    '&body=' + encodeURIComponent(details + '\n\n' + name);
+  document.getElementById('formNote').textContent = 'If no email opened, write to me at msdevsolutions.hi@gmail.com.';
+});
 </script>
 
 </body>
