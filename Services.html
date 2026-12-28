@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | MS.DevSolutions</title>
+<meta name="description" content="Wedding websites, custom business websites, client admin portals, SEO and performance, and booking and payment systems.">
+<meta name="theme-color" content="#2329DB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='js';</script>
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --blue:#2329DB;      /* the big colour fields */
+  --ink:#0C0E3B;       /* text */
+  --ink-soft:#4B4E78;  /* secondary text */
+  --lilac:#DEDDF1;     /* quiet panel */
+  --line:#C5C5DF;      /* hairlines */
+  --orange:#FF7A45;    /* typing cursor and focus only */
+  --pad:clamp(20px,4vw,64px);
+  --gap:clamp(72px,10vw,136px);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:'Archivo',Arial,sans-serif;font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,dl,dd{margin:0;}
+ul{padding:0;list-style:none;}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;}
+a:hover{text-decoration-thickness:2px;}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;}
+h2{font-size:clamp(32px,4.6vw,64px);}
+h3{font-size:clamp(23px,2.2vw,32px);}
+
+.section{padding:var(--gap) var(--pad);}
+.section-head{display:grid;gap:16px;margin-bottom:clamp(32px,4.5vw,64px);}
+.section-head p{max-width:52ch;color:var(--ink-soft);}
+.blue{background:var(--blue);color:#fff;}
+
+/* ---------- Nav ---------- */
+.nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,36px);padding:20px var(--pad);font-size:16px;font-weight:500;}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;}
+.nav a:hover,.nav a[aria-current]{border-color:currentColor;}
+.nav .brand{margin-right:auto;font-stretch:125%;font-weight:800;letter-spacing:-.02em;border:0;}
+@media (max-width:480px){.nav{font-size:14px;}}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-block;padding:14px 22px;font:inherit;font-weight:600;line-height:1.2;
+  text-decoration:none;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:#fff;
+}
+.btn:hover{background:var(--ink);border-color:var(--ink);}
+.blue .btn{background:#fff;border-color:#fff;color:var(--blue);}
+.blue .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff;}
+.blue .btn-line{background:transparent;color:#fff;}
+.actions{display:flex;flex-wrap:wrap;gap:12px;}
+
+/* ---------- Typing effect ---------- */
+.js .type{visibility:hidden;}
+.type .ch{position:relative;}
+.type .ch.on{visibility:visible;}
+.type .ch.cur::after,.caret{background:var(--orange);animation:blink 1s steps(1) infinite;}
+.type .ch.cur::after{content:"";position:absolute;left:calc(100% + .06em);top:.16em;width:.09em;height:.86em;}
+.caret{display:none;width:.12em;height:1em;margin-left:.08em;vertical-align:-.14em;}
+.caret.show{display:inline-block;}
+@keyframes blink{50%{opacity:0;}}
+
+/* ---------- "Not on the list" / contact ---------- */
+.email-big{
+  display:inline-block;font-stretch:112%;font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  font-size:clamp(17px,3.3vw,46px);overflow-wrap:anywhere;
+}
+
+footer{display:flex;flex-wrap:wrap;gap:12px 28px;padding:28px var(--pad);font-size:15px;}
+footer p{margin-right:auto;}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+}
+
+/* ---------- Header ---------- */
+.page-head h1{padding:clamp(56px,9vw,128px) var(--pad) 28px;font-size:16.2vw;line-height:.95;letter-spacing:-.045em;}
+.page-head .lede{padding:0 var(--pad) clamp(40px,5vw,72px);font-size:clamp(19px,1.7vw,24px);line-height:1.45;}
+.page-head .lede p{max-width:50ch;}
+
+/* ---------- Service entries ---------- */
+.entries{padding:0 var(--pad);}
+.entry{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(32px,6vw,104px);
+  padding:clamp(48px,6.5vw,96px) 0;border-bottom:1px solid var(--line);scroll-margin-top:0;
+}
+.entry:last-child{border-bottom:0;}
+.entry h2{font-size:clamp(30px,3.9vw,56px);}
+.entry .body{display:grid;gap:22px;align-content:start;}
+.entry .body > p{max-width:54ch;font-size:19px;line-height:1.5;}
+.entry li{padding:11px 0;border-top:1px solid var(--line);}
+.entry li:last-child{border-bottom:1px solid var(--line);}
+.entry .foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;}
+.entry .foot a:not(.btn){font-weight:600;}
+@media (max-width:860px){.entry{grid-template-columns:1fr;}}
+
+/* ---------- Something else ---------- */
+.else{display:grid;gap:24px;}
+.else p{max-width:54ch;font-size:19px;}
+.page-head h1 .row{display:block;margin-left:-.055em;}
+</style>
+</head>
+<body>
+
+<header class="page-head blue">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html">MS.Dev</a>
+    <a href="index.html#work">Work</a>
+    <a href="Services.html" aria-current="page">Services</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <h1><span class="sr-only">Services</span><span class="type" id="title" aria-hidden="true"><span class="row">Services</span></span></h1>
+  <div class="lede"><p>Pick one or combine a few. You get a fixed price in writing before any work starts.</p></div>
+</header>
+
+<main>
+<div class="entries">
+  <section class="entry" id="weddings">
+    <h2>Wedding Websites</h2>
+    <div class="body">
+      <p>A site for your day that looks like your day. Guests get every detail from one link, and you stop answering the same questions in the group chat.</p>
+      <ul>
+        <li>RSVPs, with dietary requirements</li>
+        <li>Schedule, venue and travel details</li>
+        <li>Your story, photos and gift list</li>
+        <li>Designed to match your invitations</li>
+      </ul>
+      <div class="foot">
+        <a class="btn" href="mailto:msdevsolutions.hi@gmail.com?subject=I%E2%80%99d%20like%20a%20wedding%20website">Email me about this</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" id="business">
+    <h2>Custom Business Websites</h2>
+    <div class="body">
+      <p>For barbers, stylists, clubs, local businesses and startups. A site that looks the part, builds trust and makes it easy for customers to get in touch.</p>
+      <ul>
+        <li>Custom design, no templates</li>
+        <li>Built for phones first</li>
+        <li>Contact form and social links</li>
+        <li>A redesign, if you already have a site</li>
+      </ul>
+      <div class="foot">
+        <a class="btn" href="mailto:msdevsolutions.hi@gmail.com?subject=I%E2%80%99d%20like%20a%20business%20website">Email me about this</a>
+        <a href="https://michvl1.github.io/Medway-InvictaFC/" target="_blank" rel="noopener">See Medway Invicta FC</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" id="portals">
+    <h2>Client Admin Portals</h2>
+    <div class="body">
+      <p>A private login where you and your staff run the site yourselves. Change prices, add photos or post news without touching any code.</p>
+      <ul>
+        <li>Secure staff login</li>
+        <li>Edit text, images and listings</li>
+        <li>A database for bookings, members or stock</li>
+        <li>A training session at handover</li>
+      </ul>
+      <div class="foot">
+        <a class="btn" href="mailto:msdevsolutions.hi@gmail.com?subject=I%E2%80%99d%20like%20an%20admin%20portal">Email me about this</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" id="seo">
+    <h2>SEO &amp; Performance</h2>
+    <div class="body">
+      <p>If people can’t find your site, or give up while it loads, it isn’t working for you. I can fix that on a new build or on the site you already have.</p>
+      <ul>
+        <li>Page titles, descriptions and sitemap</li>
+        <li>Image and page speed clean-up</li>
+        <li>Google Business Profile setup</li>
+        <li>Analytics, so you can see what’s working</li>
+      </ul>
+      <div class="foot">
+        <a class="btn" href="mailto:msdevsolutions.hi@gmail.com?subject=I%E2%80%99d%20like%20help%20with%20SEO%20and%20performance">Email me about this</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" id="booking">
+    <h2>Booking &amp; Payment Systems</h2>
+    <div class="body">
+      <p>Let customers book and pay when it suits them, including when you’re closed or busy with someone else.</p>
+      <ul>
+        <li>Service menu and live availability</li>
+        <li>Booking confirmations</li>
+        <li>Deposits or full payment by card</li>
+        <li>Stripe or PayPal checkout</li>
+      </ul>
+      <div class="foot">
+        <a class="btn" href="mailto:msdevsolutions.hi@gmail.com?subject=I%E2%80%99d%20like%20a%20booking%20or%20payment%20system">Email me about this</a>
+        <a href="https://kshohair.co.uk/" target="_blank" rel="noopener">See K.SHO Hair</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<section class="section else blue">
+  <h2>Not on the list?</h2>
+  <p>Email me anyway. Tell me what you’re trying to do and I’ll tell you honestly whether I can build it.</p>
+  <a class="email-big" href="mailto:msdevsolutions.hi@gmail.com?subject=I%20need%20something%20else">msdevsolutions.hi@gmail.com</a>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Michael Shobande</p>
+  <a href="mailto:msdevsolutions.hi@gmail.com">Email</a>
+</footer>
+
+<script>
+// ---------- Typing effect ----------
+// Letters are laid out up front and revealed one by one, so nothing jumps around.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function typeHeading(el, speed){
+  const chars = [];
+  el.querySelectorAll('.row').forEach(row => {
+    const text = row.textContent;
+    row.textContent = '';
+    for (const c of text){
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = c;
+      row.append(s);
+      chars.push(s);
+    }
+  });
+  if (calm) return;
+  await document.fonts.ready;
+  await wait(250);
+  let last;
+  for (const s of chars){
+    if (last) last.classList.remove('cur');
+    s.classList.add('on', 'cur');
+    last = s;
+    await wait(speed);
+  }
+  return last;
+}
+
+typeHeading(document.getElementById('title'), 75);
+</script>
+
+</body>
+</html>
